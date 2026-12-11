@@ -54,3 +54,16 @@ secret/*
 model/*
 
 release_tmp/*
+
+opvs/*
+
+temp/*
+
+dataset/*
+
+book/*
+
+script/*
+
+src_*.md
+train-log*.md

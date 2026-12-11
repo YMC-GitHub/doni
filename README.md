@@ -1,113 +1,113 @@
+```markdown
 # doni
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/go-1.21+-00ADD8.svg)](https://golang.org)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20WSL-0078D4.svg)](https://learn.microsoft.com/zh-cn/windows/wsl/)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20WSL-0078D4.svg)](https://learn.microsoft.com/en-us/windows/wsl/)
 
-> 🚀 Docker 智能初始化工具 - 专为 WSL/Alpine Linux 环境设计
+> 🚀 Smart Docker initialization tool - Designed for WSL/Alpine Linux environments
 
-## 📖 简介
+## 📖 Introduction
 
-`doni` (Docker Init) 是一个轻量级的 Docker 初始化工具，专为 **WSL (Windows Subsystem for Linux)** 和 **Alpine Linux** 环境设计。它能智能检测 Docker 运行状态，自动配置镜像加速器，并设置开机自启动。
+`doni` (Docker Init) is a lightweight Docker initialization tool designed specifically for **WSL (Windows Subsystem for Linux)** and **Alpine Linux** environments. It intelligently detects Docker runtime status, automatically configures registry mirrors, and sets up auto-start on boot.
 
-### ✨ 核心特性
+### ✨ Key Features
 
-- 🧠 **智能检测** - 自动检测 Docker 是否已运行，避免重复初始化
-- ⚡ **一键配置** - 自动配置国内镜像加速源，提升拉取速度
-- 🔄 **开机自启** - 自动配置 OpenRC 服务，确保 Docker 开机启动
-- 🎯 **强制模式** - 支持 `--force` 强制更新配置，便于维护
-- 📦 **单文件发布** - 无外部依赖，单一二进制文件
-- 🌈 **友好输出** - 彩色 Emoji 日志输出，操作状态一目了然
+- 🧠 **Smart Detection** - Automatically detects if Docker is already running to avoid re-initialization
+- ⚡ **One-Click Setup** - Automatically configures registry mirrors for faster image pulling
+- 🔄 **Auto-Start** - Configures OpenRC service to ensure Docker starts on boot
+- 🎯 **Force Mode** - Supports `--force` to force update configuration for maintenance
+- 📦 **Single Binary** - no external dependencies
+- 🌈 **User-Friendly Output** - Colorful emoji logs for clear operation status
 
-## 📥 安装
+## 📥 Installation
 
-
-从 [Releases](https://github.com/ymc-github/doni/releases) 页面下载对应平台的二进制文件：
+Download the binary for your platform from the [Releases](https://github.com/ymc-github/doni/releases) page:
 
 ```bash
-# 下载最新版本
+# Download the latest version
 wget https://github.com/ymc-github/doni/releases/latest/download/doni-linux-amd64 -O doni
 
-# 添加执行权限
+# Add execute permission
 chmod +x doni
 
-# 移动到系统路径
+# Move to system path
 sudo mv doni /usr/local/bin/
 ```
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 基本使用
+### Basic Usage
 
 ```bash
-# 直接在终端执行（首次启动会自动配置）
+# Run directly in terminal (auto-configures on first start)
 doni
 ```
 
-### 开机自动执行
+### Auto-Start on Login
 
-将以下内容添加到 `/etc/profile` 或 `~/.profile`：
+Add the following to `/etc/profile` or `~/.profile`:
 
 ```bash
-# doni - Docker 智能初始化（脚本内部自动判断是否需要执行）
+# doni - Smart Docker initialization (auto-detects if execution is needed)
 /usr/local/bin/doni
 ```
 
-## 📖 命令选项
+## 📖 Command Options
 
 ```bash
-doni [选项]
+doni [options]
 ```
 
-| 选项 | 简写 | 说明 |
-|------|------|------|
-| `--help` | `-h` | 显示帮助信息 |
-| `--version` | `-v` | 显示版本信息 |
-| `--force` | `-f` | 强制模式：不检测 Docker 运行状态，直接更新配置 |
+| Option | Short | Description |
+|--------|-------|-------------|
+| `--help` | `-h` | Show help information |
+| `--version` | `-v` | Show version information |
+| `--force` | `-f` | Force mode: update configuration without checking Docker status |
 
-### 使用示例
+### Usage Examples
 
 ```bash
-# 1. 正常运行 - 智能检测
+# 1. Normal run - smart detection
 doni
 
-# 输出示例：
+# Example output:
 # ✅ Docker already running (PID: 12345)
 # ℹ️  Skipping setup (docker already initialized)
 # ℹ️  Use --force to update configuration
 
-# 2. 强制更新配置
+# 2. Force update configuration
 doni --force
-# 或
+# or
 doni -f
 
-# 3. 查看版本
+# 3. Check version
 doni --version
 
-# 4. 查看帮助
+# 4. Show help
 doni --help
 ```
 
-## 🔧 功能详解
+## 🔧 Detailed Features
 
-### 1. 智能检测机制
+### 1. Smart Detection Mechanism
 
-工具启动时会自动检测 Docker 状态：
+The tool automatically detects Docker status on startup:
 
-- ✅ **Docker 正在运行** → 跳过所有操作，避免重复配置
-- ❌ **Docker 未运行** → 执行完整初始化流程
-- 🔧 **强制模式** → 无论状态如何，强制执行更新
+- ✅ **Docker is running** → Skip all operations to avoid redundant configuration
+- ❌ **Docker is not running** → Execute full initialization process
+- 🔧 **Force mode** → Execute updates regardless of status
 
-### 2. 自动配置内容
+### 2. Automatic Configuration
 
-- 📝 **镜像加速器** - 自动配置国内主流镜像源
-- 🌐 **网络监听** - 配置 Unix Socket + TCP (端口 2375)
-- 🚀 **开机自启** - 自动生成 OpenRC 服务脚本
-- 📊 **日志记录** - 输出日志到 `/var/log/dockerd.log`
+- 📝 **Registry Mirrors** - Automatically configures popular registry mirrors
+- 🌐 **Network Listeners** - Configures Unix Socket + TCP (port 2375)
+- 🚀 **Auto-Start** - Generates OpenRC service script
+- 📊 **Logging** - Outputs logs to `/var/log/dockerd.log`
 
-### 3. 镜像加速源列表
+### 3. Registry Mirrors List
 
-工具会自动配置以下镜像加速器：
+The tool automatically configures the following registry mirrors:
 
 - docker.xuanyuan.me
 - docker.1ms.run
@@ -116,54 +116,85 @@ doni --help
 - dockerproxy.com
 - docker.nju.edu.cn
 - docker.mirrors.ustc.edu.cn
-- 更多镜像源...
+- And more...
 
-## 📂 生成的文件
+## 📂 Generated Files
 
-| 文件路径 | 说明 |
-|----------|------|
-| `/etc/docker/daemon.json` | Docker 配置文件 |
-| `/etc/init.d/dockerd` | OpenRC 启动脚本 |
-| `/var/log/dockerd.log` | Docker 运行日志 |
-| `/var/run/docker.pid` | Docker PID 文件 |
+| File Path | Description |
+|-----------|-------------|
+| `/etc/docker/daemon.json` | Docker configuration file |
+| `/etc/init.d/dockerd` | OpenRC startup script |
+| `/var/log/dockerd.log` | Docker runtime logs |
+| `/var/run/docker.pid` | Docker PID file |
 
 
-## 🐛 故障排查
+## 🐛 Troubleshooting
 
-### 1. Docker 启动失败
+### 1. Docker Failed to Start
 
 ```bash
-# 查看日志
+# Check logs
 cat /var/log/dockerd.log
 
-# 手动启动测试
+# Manual startup test
 dockerd --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375
 ```
 
-### 2. 镜像拉取慢
+### 2. Slow Image Pulling
 
 ```bash
-# 强制更新镜像源配置
+# Force update registry mirror configuration
 doni --force
 
-# 验证配置
+# Verify configuration
 docker info | grep -A5 "Registry Mirrors"
 ```
 
+### 3. Permission Issues
 
-## 📋 系统要求
+```bash
+# Ensure execute permission
+chmod +x /usr/local/bin/doni
 
-- **操作系统**: Linux / WSL (Windows Subsystem for Linux)
-- **包管理器**: OpenRC (Alpine Linux 默认)
-- **权限**: root 或 sudo 权限
-- **依赖**: Docker Engine (dockerd)
+# Run with sudo if needed
+sudo doni
+```
 
-## 📄 许可证
+### 4. doni Not Found
 
-MIT 许可证 or Apache 2.0 许可证。
+```bash
+# Check if in PATH
+which doni
 
-## 📞 联系与支持
+# If not, create a symlink
+sudo ln -s /usr/local/bin/doni /usr/bin/doni
+```
 
-- **项目地址**: [https://github.com/ymc-github/doni](https://github.com/ymc-github/doni)
-- **问题反馈**: [Issues](https://github.com/ymc-github/doni/issues)
-- **讨论交流**: [Discussions](https://github.com/ymc-github/doni/discussions)
+## 📋 System Requirements
+
+- **Operating System**: Linux / WSL (Windows Subsystem for Linux)
+- **Init System**: OpenRC (Alpine Linux default)
+- **Permissions**: root or sudo access
+- **Dependencies**: Docker Engine (dockerd)
+
+## 📄 License
+
+MIT License or Apache 2.0 License.
+
+## 📞 Contact & Support
+
+- **Project URL**: [https://github.com/ymc-github/doni](https://github.com/ymc-github/doni)
+- **Issue Tracker**: [Issues](https://github.com/ymc-github/doni/issues)
+- **Discussions**: [Discussions](https://github.com/ymc-github/doni/discussions)
+
+---
+
+> 💡 **Tip**: `doni` is designed as a single binary with no external dependencies, ready to use out-of-the-box. Perfect for quickly setting up Docker environments in WSL/Alpine Linux.
+
+> 🎯 **Name Origin**: doni = **D**ocker **Ini**t - simple and memorable.
+
+---
+
+## ⭐ Show Your Support
+
+If this project helps you, please give it a Star ⭐!
